@@ -34,3 +34,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+Correr MarianaDB para deb
+
+docker run --name mariadb -e MYSQL_ROOT_PASSWORD=contraseña -e MYSQL_DATABASE=register_pet -e MYSQL_USER=usuario -e MYSQL_PASSWORD=contraseña -p 3306:3306 -d mariadb:latest
+
+docker run --name mariadb -e MYSQL_ROOT_PASSWORD=rootpass -e MYSQL_DATABASE=register_pet  -e MYSQL_USER=usuario -e MYSQL_PASSWORD=contraseña -p 3306:3306 -d mariadb:latest
+

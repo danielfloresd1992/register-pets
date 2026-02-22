@@ -117,10 +117,21 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+
+*{
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: var(--font-sans);
+    min-height: 100vh   ;
 }

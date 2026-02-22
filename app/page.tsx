@@ -45,12 +45,12 @@ export default function Home() {
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-4">
-                        <button className="bg-teal-500 hover:bg-teal-600 text-white px-10 py-4 rounded-full font-bold transition-all shadow-2xl hover:shadow-teal-500/40 transform hover:-translate-y-1 cursor-pointer">
-                            Iniciar sessión 🐾
-                        </button>
-                        <button className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-10 py-4 rounded-full font-bold transition-all shadow-xl cursor-pointer">
+                        <a href="/login" className="bg-teal-500 hover:bg-teal-600 text-white px-10 py-4 rounded-full font-bold transition-all shadow-2xl hover:shadow-teal-500/40 transform hover:-translate-y-1 cursor-pointer text-center">
+                            Iniciar sesión 🐾
+                        </a>
+                        <a href="/register" className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-10 py-4 rounded-full font-bold transition-all shadow-xl cursor-pointer text-center">
                             Crear usuario
-                        </button>
+                        </a>
                     </div>
                     </div>
 
