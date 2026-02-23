@@ -21,6 +21,7 @@ export default function LoginPage() {
         const res = await signIn('credentials', { redirect: false, email, password });
         // @ts-ignore
         if (res?.error) {
+            console.error('Login error:', res); // Debug log
             // @ts-ignore
             setError(res.error || 'Error en las credenciales');
             setLoading(false);
@@ -65,7 +66,7 @@ export default function LoginPage() {
                                 <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Correo electrónico" />
                                 <Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" type="password" />
                                 {error && <p className="text-sm text-red-600">{error}</p>}
-                                <Button type="submit" disabled={loading}>{loading ? 'Iniciando...' : 'Entrar'}</Button>
+                                <Button className='cursor-pointer' type="submit" disabled={loading}>{loading ? 'Iniciando...' : 'Entrar'}</Button>
                             </form>
 
                             <div className="mt-4 flex items-center justify-between text-sm">

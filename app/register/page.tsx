@@ -40,7 +40,8 @@ export default function RegisterPage() {
                 return;
             }
             router.push('/login');
-        } catch (err: any) {
+        } 
+        catch (err: any) {
             setError(err?.message || 'Error');
             setLoading(false);
         }
@@ -81,7 +82,7 @@ export default function RegisterPage() {
                                 <Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" type="password" />
                                 <Input value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Confirmar contraseña" type="password" />
                                 {error && <p className="text-sm text-red-600">{error}</p>}
-                                <Button type="submit" disabled={loading}>{loading ? 'Creando...' : 'Crear cuenta'}</Button>
+                                <Button className='cursor-pointer' type="submit" disabled={loading}>{loading ? 'Creando...' : 'Crear cuenta'}</Button>
                             </form>
 
                             <div className="flex justify-center mt-4 items-center text-sm w-full">

@@ -6,6 +6,7 @@ import prisma from './prisma';
 type AuthUser = { id: string; name?: string | null; email?: string | null };
 type TokenType = { user?: AuthUser } & Record<string, any>;
 
+
 export const authOptions: NextAuthOptions = {
     providers: [
         CredentialsProvider({
