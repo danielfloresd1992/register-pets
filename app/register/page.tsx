@@ -9,7 +9,11 @@ import { Button } from '../../components/ui/button';
 export default function RegisterPage() {
 
 
-    const [name, setName] = useState('');
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [birthDate, setBirthDate] = useState('');
+    const [phone, setPhone] = useState('');
+    const [dni, setDni] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirm, setConfirm] = useState('');
@@ -18,24 +22,34 @@ export default function RegisterPage() {
     const router = useRouter();
 
 
-
     async function onSubmit(e: React.FormEvent) {
-
-
 
         e.preventDefault();
         setError(null);
+
+        if (!firstName || !lastName || !birthDate || !phone || !dni || !email || !password || !confirm) {
+            return setError('Todos los campos son obligatorios');
+        }
+
         if (password !== confirm) return setError('Las contraseñas no coinciden');
         setLoading(true);
         try {
             const res = await fetch('/api/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, password }),
+                body: JSON.stringify({ firstName, lastName, birthDate, phone, dni, email, password }),
             });
             if (!res.ok) {
                 const data = await res.json();
-                setError(data?.error || 'Error');
+                if (data?.error?.includes('Email')) {
+                    setError('El correo ya está en uso');
+                } else if (data?.error?.includes('DNI')) {
+                    setError('El DNI ya está en uso');
+                } else if (data?.error?.includes('Phone')) {
+                    setError('El número de teléfono ya está en uso');
+                } else {
+                    setError(data?.error || 'Error');
+                }
                 setLoading(false);
                 return;
             }
@@ -46,8 +60,6 @@ export default function RegisterPage() {
             setLoading(false);
         }
     }
-
-    
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-black px-6">
@@ -77,10 +89,14 @@ export default function RegisterPage() {
                             <p className="text-sm text-gray-600 mb-6">Regístrate con tu información profesional.</p>
 
                             <form onSubmit={onSubmit} className="flex flex-col gap-4">
-                                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre completo" />
-                                <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email profesional" />
-                                <Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" type="password" />
-                                <Input value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Confirmar contraseña" type="password" />
+                                <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="Nombre" required />
+                                <Input value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="Apellido" required />
+                                <Input value={birthDate} onChange={(e) => setBirthDate(e.target.value)} placeholder="Fecha de nacimiento" type="date" required />
+                                <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Teléfono" required />
+                                <Input value={dni} onChange={(e) => setDni(e.target.value)} placeholder="DNI" required />
+                                <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email profesional" required />
+                                <Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" type="password" required />
+                                <Input value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Confirmar contraseña" type="password" required />
                                 {error && <p className="text-sm text-red-600">{error}</p>}
                                 <Button className='cursor-pointer' type="submit" disabled={loading}>{loading ? 'Creando...' : 'Crear cuenta'}</Button>
                             </form>

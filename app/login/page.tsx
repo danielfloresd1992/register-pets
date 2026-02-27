@@ -63,8 +63,8 @@ export default function LoginPage() {
                             <p className="text-sm text-gray-600 mb-6">Accede con tu cuenta profesional para administrar pacientes.</p>
 
                             <form onSubmit={onSubmit} className="flex flex-col gap-4">
-                                <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Correo electrónico" />
-                                <Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" type="password" />
+                                <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Correo electrónico" required />
+                                <Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" type="password" required />
                                 {error && <p className="text-sm text-red-600">{error}</p>}
                                 <Button className='cursor-pointer' type="submit" disabled={loading}>{loading ? 'Iniciando...' : 'Entrar'}</Button>
                             </form>

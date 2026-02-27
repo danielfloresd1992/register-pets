@@ -1,6 +1,6 @@
 import { SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/src/lib/auth";
 import { LogoutButton } from "@/components/logout-button";
 import Image from "next/image";
 import Link from "next/link";

@@ -8,14 +8,37 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String?
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
+  id             Int      @id @default(autoincrement())
+  firstName      String
+  lastName       String
+  birthDate      DateTime
+  phone          String   @unique
+  dni            String   @unique
+  academicRank   String?  // Optional field for health professionals
+  almaMater      String?  // Optional field for health professionals
+  email          String   @unique
+  password       String
+  createdAt      DateTime @default(now())
+  registeredOwners Owner[]
+}
+
+
+model Owner {
+  id             Int      @id @default(autoincrement())
+  name           String
+  dni            String   @unique
+  phone          String   @unique
+  address        String
+  email          String   @unique
+  registeredById Int?
+  registeredBy   User?    @relation(fields: [registeredById], references: [id])
+  createdAt      DateTime @default(now())
+  pets           Pet[]
 }
 
 model Pet {
   id        Int      @id @default(autoincrement())
   name      String
+  ownerId   Int?
+  owner     Owner?   @relation(fields: [ownerId], references: [id])
 }
