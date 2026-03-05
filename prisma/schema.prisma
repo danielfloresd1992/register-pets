@@ -25,7 +25,8 @@ model User {
 
 model Owner {
   id             Int      @id @default(autoincrement())
-  name           String
+  firstName      String
+  surName        String
   dni            String   @unique
   phone          String   @unique
   address        String
@@ -39,6 +40,24 @@ model Owner {
 model Pet {
   id        Int      @id @default(autoincrement())
   name      String
+  species   String
+  breed     String
+  sex       String
+  birthDate DateTime
+  color     String?
+  observations String?
   ownerId   Int?
   owner     Owner?   @relation(fields: [ownerId], references: [id])
+  medicalRecords MedicalRecord[]
+}
+model MedicalRecord {
+  id          Int      @id @default(autoincrement())
+  petId       Int
+  pet         Pet      @relation(fields: [petId], references: [id])
+  date        DateTime @default(now())
+  diagnosis   String
+  treatment   String
+  evolution   String?
+  veterinarian String
+  notes       String?
 }
