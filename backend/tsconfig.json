@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "node",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,           // genera .d.ts en dist/
+    "sourceMap": true              // útil para debuggear producción
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
